@@ -3,8 +3,8 @@
 LEGACY (redesign v2; kept by a review decision).  This script verifies the
 STORED pre-redesign real-data run (results/real_data/real_data_results.csv,
 18 cells at target round 500) at the legacy assumed asymptote L_inf = 0.01.
-It is kept, renamed, so the numbers quoted in the submitted paper remain
-reproducible; it is not part of reproduce_all.py and does not use
+It is kept, renamed, so the numbers quoted in the earlier version of the
+paper remain reproducible; it is not part of reproduce_all.py and does not use
 config.ASSUMED_L_MODE.  The redesign-v2 real-data path is
 scripts/run_real_data.py (evaluate_recorded_curves), whose
 real_data_results_v2.csv carries a perturb_iqr of the routed method on

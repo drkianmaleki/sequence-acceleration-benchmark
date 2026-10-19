@@ -1,8 +1,10 @@
 # sequence-acceleration-benchmark
 
-The code and results of the paper named in `CITATION.cff`:
+The code and results of the study
 
-> Maleki, K. (2026). **Sequence Acceleration versus Trajectory Fitting for Early Learning-Curve Prediction: A Benchmark with Hidden Asymptotes and Trivial Baselines.** Submitted to *Applied Soft Computing*.
+> Maleki, K. (2026). **Sequence Acceleration versus Trajectory Fitting for Early Learning-Curve Prediction: A Benchmark with Hidden Asymptotes and Trivial Baselines.**
+
+The code and the results of the reported run are archived at Zenodo: https://doi.org/10.5281/zenodo.23172001.
 
 **The question.** Given the first rounds of a learning curve, how low will the loss be later: do sequence-acceleration methods from numerical analysis, which estimate the limit a sequence approaches, or simple curve fits, which extend a function fitted to the observed values, forecast it better than trivial predictors such as repeating the last observed value?
 
@@ -104,7 +106,7 @@ Least-squares fits with several parameters can differ in their last digits betwe
 
 ## What the benchmark does
 
-**Hidden heterogeneous asymptotes.** Each (curve family, seed) draws its own true asymptote `L_true` log-uniformly from (0.005, 0.5) (`src/generators.py`, `config.ASYMPTOTE_MODE = "hetero"`). No method ever sees `L_true`; only the evaluation harness and the oracle comparator do (`tests/test_redesign.py` enforces the separation). The shared-asymptote design of the originally submitted version survives only as `config.ASYMPTOTE_MODE = "legacy"` for the regression test that reproduces the referee's finding.
+**Hidden heterogeneous asymptotes.** Each (curve family, seed) draws its own true asymptote `L_true` log-uniformly from (0.005, 0.5) (`src/generators.py`, `config.ASYMPTOTE_MODE = "hetero"`). No method ever sees `L_true`; only the evaluation harness and the oracle comparator do (`tests/test_redesign.py` enforces the separation). The shared-asymptote design of the earlier version survives only as `config.ASYMPTOTE_MODE = "legacy"` for the regression test that reproduces the referee's finding.
 
 **Assumed asymptote L̂ (`src/asymptote.py`).** What a method is told about the asymptote is an explicit choice: `zero` (L̂ = 0, the deployment-honest default and the only mode of the main run), `half`, `oracle` (L̂ = L_true, labelled as such), `double` and `winmin` (0.9 × the window minimum). Every accelerator, feature extractor and cascade input reads `cfg["L_inf"] = L̂`; Phase 5b sweep 1 varies the mode.
 
@@ -220,12 +222,14 @@ sequence-acceleration-benchmark/
 The code and the results are released under the MIT License (`LICENSE`). To cite the software or its results, use `CITATION.cff` (GitHub's "Cite this repository") or:
 
 ```bibtex
-@article{maleki2026sequence,
-  title   = {Sequence Acceleration versus Trajectory Fitting for Early Learning-Curve
-             Prediction: A Benchmark with Hidden Asymptotes and Trivial Baselines},
-  author  = {Maleki, Kian},
-  journal = {Applied Soft Computing},
-  year    = {2026},
-  note    = {Submitted}
+@software{maleki2026benchmark,
+  title     = {Sequence Acceleration versus Trajectory Fitting for Early Learning-Curve
+               Prediction: benchmark code and results},
+  author    = {Maleki, Kian},
+  year      = {2026},
+  version   = {2.0},
+  publisher = {Zenodo},
+  doi       = {10.5281/zenodo.23172001},
+  url       = {https://doi.org/10.5281/zenodo.23172001}
 }
 ```
