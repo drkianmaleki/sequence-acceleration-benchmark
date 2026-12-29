@@ -4,8 +4,6 @@ The code and results of the study
 
 > Maleki, K. (2026). **Sequence Acceleration versus Trajectory Fitting for Early Learning-Curve Prediction: A Benchmark with Hidden Asymptotes and Trivial Baselines.**
 
-The code and the results of the reported run are archived at Zenodo: https://doi.org/10.5281/zenodo.23172001.
-
 **The question.** Given the first rounds of a learning curve, how low will the loss be later: do sequence-acceleration methods from numerical analysis, which estimate the limit a sequence approaches, or simple curve fits, which extend a function fitted to the observed values, forecast it better than trivial predictors such as repeating the last observed value?
 
 **The answer.** On synthetic curves with hidden final levels and on recorded XGBoost validation curves, the 21 classical limit-estimating methods help only on noise-free curves; simple curve fits do beat the trivial predictors, a three-parameter rational curve fitted to the observed rounds is the robust default, choosing a fit from the observed rounds alone (by rules, classification or ensembles) did not improve on it, and trying the leading fits on a completed run of the same problem and keeping the winner does.
@@ -228,8 +226,6 @@ The code and the results are released under the MIT License (`LICENSE`). To cite
   author    = {Maleki, Kian},
   year      = {2026},
   version   = {2.0},
-  publisher = {Zenodo},
-  doi       = {10.5281/zenodo.23172001},
-  url       = {https://doi.org/10.5281/zenodo.23172001}
+  url       = {https://github.com/drkianmaleki/sequence-acceleration-benchmark}
 }
 ```
